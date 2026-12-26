@@ -1207,22 +1207,9 @@ Module TeamspeakEngine
     End Sub
 
     Public Sub AccountVarable()
-        If intAccount = 0 Then
-            strUsername = "NULL"
-            strPassword = "NULL"
-        End If
-        If intAccount = 1 Then
-            strUsername = "xKillerAdmin"
-            strPassword = "K!w%XJS3N7Xw*7A*A^zDOCiqs"
-        End If
-        If intAccount = 2 Then
-            strUsername = "xKillerMember"
-            strPassword = "Ik1rSlnS&xpC5L*UT$Yd1X@UE"
-        End If
-        If intAccount = 3 Then
-            strUsername = "Trusted User"
-            strPassword = "rPw66vk$@!J#BMIhh9P6FWGj4"
-        End If
+        ' The TeamSpeak server and its three accounts are gone (December 2026). A login never belongs in the code.
+        strUsername = "NULL"
+        strPassword = "NULL"
     End Sub
 
     Public Sub ErrorReset()
@@ -1375,15 +1362,8 @@ Module TeamspeakEngine
 
     Public Sub AccountSave()
         My.Forms.frmServerToolMain.stbServerTool.BackColor = Color.FromArgb(142, 68, 173)
-        If Operators.CompareString(strUsername, "xKillerAdmin", False) = 0 And Operators.CompareString(strPassword, "K!w%XJS3N7Xw*7A*A^zDOCiqs", False) = 0 Then
-            intAccount = 1
-        End If
-        If Operators.CompareString(strUsername, "xKillerMember", False) = 0 And Operators.CompareString(strPassword, "Ik1rSlnS&xpC5L*UT$Yd1X@UE", False) = 0 Then
-            intAccount = 2
-        End If
-        If Operators.CompareString(strUsername, "Trusted User", False) = 0 And Operators.CompareString(strPassword, "rPw66vk$@!J#BMIhh9P6FWGj4", False) = 0 Then
-            intAccount = 3
-        End If
+        ' Nobody is signed in any more: the accounts this compared with are gone.
+        intAccount = 0
         My.Forms.frmServerToolMain.stbServerTool.BackColor = Color.FromArgb(39, 174, 96)
     End Sub
 
